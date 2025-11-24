@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Models
+{
+    public class Budget
+    {
+        public Budget(decimal generalAmount, string name)
+        {
+            GeneralAmount = generalAmount;
+            AvailableAmount = generalAmount;
+            Name = name;
+        }
+
+        public Guid Id { get; set; } = Guid.NewGuid();
+        public decimal GeneralAmount { get; set; }
+        public decimal AvailableAmount { get; set; }
+        public string Name { get; set; } = null!;
+        public List<ExpenseReport> ExpenseReports { get; set; }
+    }
+}
